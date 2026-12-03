@@ -100,13 +100,17 @@
     if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
     if (window.ICETIS && window.ICETIS.lenis) window.ICETIS.lenis.stop();
+    if (closeDrawerBtn) closeDrawerBtn.focus();
   }
 
   function closeMobileDrawer() {
     if (!mobileDrawer || !mobileDrawer.classList.contains('is-open')) return;
     mobileDrawer.classList.remove('is-open');
     mobileDrawer.setAttribute('aria-hidden', 'true');
-    if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    if (mobileMenuBtn) {
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      mobileMenuBtn.focus();
+    }
     document.body.style.overflow = '';
     if (window.ICETIS && window.ICETIS.lenis) window.ICETIS.lenis.start();
   }

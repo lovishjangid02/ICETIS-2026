@@ -196,8 +196,11 @@ ul {
   top: 14px;
   left: 0;
   right: 0;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   z-index: 100;
-  padding: 0 clamp(14px, 2.4vw, 32px);
+  padding: 0 clamp(10px, 2vw, 28px);
   transition: top 0.35s var(--ease-expo);
 }
 
@@ -206,14 +209,16 @@ ul {
 }
 
 .nav-shell {
-  max-width: 1320px;
+  width: 100%;
+  max-width: min(100%, 1320px);
+  box-sizing: border-box;
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 10px 18px;
-  background: rgba(255, 252, 246, 0.88);
+  gap: clamp(8px, 1.1vw, 16px);
+  padding: 9px clamp(12px, 1.4vw, 20px);
+  background: rgba(255, 252, 246, 0.9);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-pill);
   -webkit-backdrop-filter: blur(18px);
@@ -223,7 +228,7 @@ ul {
 }
 
 .site-header.is-scrolled .nav-shell {
-  background: rgba(255, 252, 246, 0.96);
+  background: rgba(255, 252, 246, 0.97);
   border-color: rgba(198, 93, 50, 0.28);
   box-shadow: var(--shadow-md);
 }
@@ -231,25 +236,29 @@ ul {
 .brand-badge {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  flex-shrink: 0;
+  gap: 10px;
+  min-width: 0;
+  flex-shrink: 1;
 }
 
 .brand-logo-img {
-  height: 38px;
+  height: clamp(26px, 2.35vw, 35px);
   width: auto;
+  max-width: clamp(125px, 13.5vw, 190px);
   object-fit: contain;
+  flex-shrink: 0;
 }
 
 .brand-divider {
   width: 1px;
-  height: 24px;
+  height: 22px;
   background: var(--border-color);
+  flex-shrink: 0;
 }
 
 .brand-conf-tag {
   font-family: var(--font-heading);
-  font-size: 16px;
+  font-size: clamp(13.5px, 1.02vw, 15.5px);
   font-weight: 700;
   color: var(--text-heading);
   letter-spacing: 0.02em;
@@ -262,6 +271,7 @@ ul {
 
 .primary-nav {
   flex: 1 1 auto;
+  min-width: 0;
   display: flex;
   justify-content: center;
 }
@@ -269,17 +279,19 @@ ul {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: clamp(4px, 0.75vw, 12px);
+  justify-content: center;
+  gap: clamp(2px, 0.45vw, 8px);
+  min-width: 0;
 }
 
 .nav-links a {
   position: relative;
   display: inline-block;
   font-family: var(--font-heading);
-  font-size: var(--fs-nav);
+  font-size: clamp(13px, 0.98vw, 15.5px);
   font-weight: 600;
   color: var(--text-body);
-  padding: 7px 12px;
+  padding: 6px clamp(6px, 0.65vw, 11px);
   border-radius: var(--radius-pill);
   white-space: nowrap;
   transition: color 0.25s ease, background-color 0.25s ease;
@@ -294,9 +306,9 @@ ul {
 .nav-links a::after {
   content: '';
   position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 4px;
+  left: 10px;
+  right: 10px;
+  bottom: 3px;
   height: 2px;
   border-radius: 2px;
   background: var(--orange-primary);
@@ -312,7 +324,7 @@ ul {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   flex-shrink: 0;
 }
 
@@ -331,8 +343,8 @@ ul {
   background: var(--orange-primary);
   border: 1px solid var(--orange-primary);
   border-radius: var(--radius-pill);
-  padding: 10px 20px;
-  font-size: 14.5px;
+  padding: 9px clamp(13px, 1.25vw, 19px);
+  font-size: clamp(13px, 0.95vw, 14.5px);
   white-space: nowrap;
   box-shadow: 0 8px 20px -6px rgba(198, 93, 50, 0.42);
   transition: transform 0.28s var(--ease-expo), background-color 0.25s ease, box-shadow 0.28s var(--ease-expo);
@@ -358,8 +370,8 @@ ul {
   background: var(--bg-card);
   border: 1.5px solid var(--border-color);
   border-radius: var(--radius-pill);
-  padding: 10px 20px;
-  font-size: 14.5px;
+  padding: 9px clamp(13px, 1.25vw, 19px);
+  font-size: clamp(13px, 0.95vw, 14.5px);
   white-space: nowrap;
   transition: transform 0.28s var(--ease-expo), border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
 }
@@ -532,7 +544,7 @@ ul {
 }
 
 .hero-title {
-  font-size: clamp(2.1rem, 3.85vw, 4.15rem);
+  font-size: clamp(1.68rem, 3.85vw, 4.15rem);
   font-weight: 700;
   line-height: 1.09;
   letter-spacing: -0.025em;
@@ -2075,6 +2087,9 @@ ul {
   right: 0;
   bottom: 0;
   width: min(86vw, 340px);
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-y: auto;
   background: var(--bg-card);
   border-left: 1px solid var(--border-color);
   padding: 24px;

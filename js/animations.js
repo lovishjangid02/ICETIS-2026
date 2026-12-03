@@ -25,12 +25,12 @@
     if (heroItems.length) {
       gsap.fromTo(
         heroItems,
-        { opacity: 0, y: 28 },
+        { opacity: 0, y: 18 },
         {
           opacity: 1,
           y: 0,
-          duration: 0.9,
-          stagger: 0.11,
+          duration: 0.62,
+          stagger: 0.06,
           ease: 'power3.out',
           clearProps: 'transform'
         }

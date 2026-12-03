@@ -2,14 +2,30 @@
    ICETIS 2026 — Responsive Layout Breakpoints
    ========================================================================== */
 
-@media (max-width: 1180px) {
+@media (max-width: 1240px) {
+  .nav-shell .brand-divider,
+  .nav-shell .brand-conf-tag {
+    display: none;
+  }
+
+  .nav-shell {
+    gap: 10px;
+    padding: 8px 14px;
+  }
+
   .nav-links {
     gap: 2px;
   }
 
   .nav-links a {
-    padding: 6px 9px;
-    font-size: 14.5px;
+    padding: 6px 8px;
+    font-size: 13.5px;
+  }
+
+  .btn-header-ghost,
+  .btn-header-cta {
+    padding: 8px 13px;
+    font-size: 13px;
   }
 
   .fees-grid {
@@ -21,10 +37,8 @@
   }
 }
 
-@media (max-width: 992px) {
-  .primary-nav,
-  .header-actions .btn-header-ghost,
-  .header-actions .btn-header-cta {
+@media (max-width: 960px) {
+  .primary-nav {
     display: none;
   }
 
@@ -56,6 +70,13 @@
 
   .footer-grid {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .header-actions .btn-header-ghost,
+  .header-actions .btn-header-cta {
+    display: none;
   }
 }
 
@@ -108,24 +129,27 @@
   .venue-photo-panel {
     min-height: 260px;
   }
-
-  .brand-divider,
-  .brand-conf-tag {
-    display: none;
-  }
 }
 
 @media (max-width: 480px) {
   .site-header {
     top: 10px;
+    padding: 0 10px;
   }
 
   .nav-shell {
-    padding: 8px 14px;
+    padding: 7px 12px;
+    gap: 8px;
   }
 
   .brand-logo-img {
-    height: 32px;
+    height: 24px;
+    max-width: 132px;
+  }
+
+  .mobile-toggle-btn {
+    width: 38px;
+    height: 38px;
   }
 
   .hero-actions,
