@@ -1,0 +1,120 @@
+/* ==========================================================================
+   ICETIS 2026 — Cinematic Animations & Transitions
+   ========================================================================== */
+
+@keyframes orbitSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes scrollCuePulse {
+  0%, 100% {
+    transform: scaleY(0.75);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes pulseRing {
+  0%, 100% {
+    box-shadow: 0 0 0 4px rgba(198, 93, 50, 0.24);
+  }
+  50% {
+    box-shadow: 0 0 0 9px rgba(198, 93, 50, 0.08);
+  }
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hero-orbit--sm {
+  animation: orbitSpinSlow 72s linear infinite;
+}
+
+.scroll-cue-line {
+  transform-origin: top center;
+  animation: scrollCuePulse 2.2s ease-in-out infinite;
+}
+
+.timeline-item--highlight .timeline-dot {
+  animation: pulseRing 2.6s ease-in-out infinite;
+}
+
+.toast {
+  animation: toastSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Primary CTA Subtle Light Sheen on Hover */
+.btn-primary::after,
+.btn-header-cta::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: skewX(-22deg);
+  transition: left 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-primary:hover::after,
+.btn-header-cta:hover::after {
+  left: 145%;
+}
+
+/* Fallback Bidirectional CSS Scroll Reveal (Active when GSAP is absent) */
+.js-css-reveal .reveal-item,
+.js-css-reveal .stagger-item {
+  opacity: 0;
+  transform: translateY(28px) scale(0.98);
+  transition: opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.js-css-reveal .reveal-item.reveal-from-top,
+.js-css-reveal .stagger-item.reveal-from-top {
+  transform: translateY(-28px) scale(0.98);
+}
+
+.js-css-reveal .reveal-item.is-revealed,
+.js-css-reveal .stagger-item.is-revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Respect Reduced Motion Accessibility Preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .hero-anim,
+  .reveal-item,
+  .stagger-item {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}

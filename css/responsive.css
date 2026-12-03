@@ -1,0 +1,169 @@
+/* ==========================================================================
+   ICETIS 2026 — Responsive Layout Breakpoints
+   ========================================================================== */
+
+@media (max-width: 1180px) {
+  .nav-links {
+    gap: 2px;
+  }
+
+  .nav-links a {
+    padding: 6px 9px;
+    font-size: 14.5px;
+  }
+
+  .fees-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .comm-members-grid.cols-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 992px) {
+  .primary-nav,
+  .header-actions .btn-header-ghost,
+  .header-actions .btn-header-cta {
+    display: none;
+  }
+
+  .mobile-toggle-btn {
+    display: inline-flex;
+  }
+
+  .about-grid,
+  .dates-layout,
+  .venue-showcase {
+    grid-template-columns: 1fr;
+  }
+
+  .countdown-panel {
+    position: static;
+  }
+
+  .tracks-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .track-topics--multi {
+    grid-template-columns: 1fr;
+  }
+
+  .comm-members-grid.cols-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .global-bg-canvas {
+    background-position: 56% center;
+  }
+
+  .hero {
+    padding: 108px 0 64px;
+  }
+
+  .hero-readability-halo {
+    background:
+      radial-gradient(ellipse 88% 72% at 50% 48%, rgba(247, 243, 235, 0.8) 0%, rgba(247, 243, 235, 0.48) 62%, rgba(239, 231, 218, 0.16) 100%);
+  }
+
+  .hero-meta-strip {
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    padding: 16px 20px;
+  }
+
+  .hero-meta-divider {
+    width: 60%;
+    height: 1px;
+  }
+
+  .hero-scroll-cue {
+    display: none;
+  }
+
+  .about-pillars,
+  .guidelines-checklist,
+  .fees-grid,
+  .comm-members-grid.cols-2,
+  .comm-members-grid.cols-3,
+  .comm-members-grid.cols-4,
+  .form-row,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .venue-photo-panel {
+    min-height: 260px;
+  }
+
+  .brand-divider,
+  .brand-conf-tag {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-header {
+    top: 10px;
+  }
+
+  .nav-shell {
+    padding: 8px 14px;
+  }
+
+  .brand-logo-img {
+    height: 32px;
+  }
+
+  .hero-actions,
+  .cta-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .hero-actions .btn-lg,
+  .cta-actions .btn-lg {
+    width: 100%;
+  }
+
+  .timer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .timeline-wrapper {
+    padding-left: 28px;
+  }
+
+  .timeline-track {
+    left: 8px;
+  }
+
+  .timeline-dot {
+    left: -28px;
+    width: 18px;
+    height: 18px;
+  }
+
+  .timeline-item--highlight .timeline-dot {
+    left: -30px;
+    width: 22px;
+    height: 22px;
+  }
+
+  .campus-quick-facts {
+    grid-template-columns: 1fr;
+  }
+}
