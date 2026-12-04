@@ -65,7 +65,7 @@
           clearProps: 'transform',
           scrollTrigger: {
             trigger: el,
-            start: 'top 86%',
+            start: 'top 92%',
             toggleActions: 'play none none reverse'
           }
         }
@@ -78,7 +78,8 @@
       '.tracks-grid',
       '.timeline-wrapper',
       '.fees-grid',
-      '.guidelines-checklist'
+      '.guidelines-checklist',
+      '.helpdesk-grid'
     ];
 
     staggerContainers.forEach((selector) => {
@@ -100,7 +101,7 @@
           clearProps: 'transform',
           scrollTrigger: {
             trigger: container,
-            start: 'top 82%',
+            start: 'top 90%',
             toggleActions: 'play none none reverse'
           }
         }
