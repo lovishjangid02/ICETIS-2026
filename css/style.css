@@ -1922,17 +1922,23 @@ ul {
   position: fixed;
   inset: 0;
   z-index: 500;
-  background: rgba(41, 40, 36, 0.42);
+  background: rgba(41, 40, 36, 0.48);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.28s ease, visibility 0.28s ease;
 }
 
-.modal-overlay[hidden] {
-  display: none;
+.modal-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .modal-card {
@@ -1941,11 +1947,71 @@ ul {
   max-width: 620px;
   max-height: 90svh;
   overflow-y: auto;
+  box-sizing: border-box;
   background: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-xl);
   padding: clamp(24px, 3.5vw, 36px);
   box-shadow: var(--shadow-lg);
+  transform: scale(0.94) translateY(12px);
+  opacity: 0;
+  transition: transform 0.34s var(--ease-expo), opacity 0.28s ease;
+}
+
+.modal-overlay.is-open .modal-card {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+/* Reusable QR Registration Modal */
+.qr-modal-card {
+  max-width: 460px;
+  text-align: center;
+  border-top: 4px solid var(--orange-primary);
+}
+
+.qr-modal-header {
+  padding-right: 0;
+  margin-bottom: 20px;
+}
+
+.qr-modal-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.qr-frame {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+}
+
+.qr-code-img {
+  width: 100%;
+  max-width: 270px;
+  height: auto;
+  display: block;
+}
+
+.qr-instruction {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--text-body);
+  line-height: 1.55;
+  max-width: 340px;
+}
+
+.btn-qr-close {
+  min-width: 150px;
+  padding: 11px 28px;
 }
 
 .modal-close-btn {

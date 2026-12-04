@@ -190,4 +190,24 @@
   .campus-quick-facts {
     grid-template-columns: 1fr;
   }
+
+  .modal-overlay {
+    padding: 14px;
+  }
+
+  .qr-modal-card {
+    padding: 24px 18px;
+  }
+
+  .qr-frame {
+    padding: 14px;
+  }
+
+  .qr-code-img {
+    max-width: 220px;
+  }
+
+  .btn-qr-close {
+    width: 100%;
+  }
 }

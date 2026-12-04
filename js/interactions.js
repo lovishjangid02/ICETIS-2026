@@ -124,43 +124,64 @@
   }
 
   // -------------------------------------------------------------------------
-  // 4. FRONTEND-ONLY MODALS (REGISTER & CALL FOR PAPER)
+  // 4. REUSABLE MODALS (REGISTRATION QR & CALL FOR PAPER)
   // -------------------------------------------------------------------------
   const modals = {
     register: $('registerModal'),
     cfp: $('cfpModal')
   };
+  let lastModalTrigger = null;
 
-  function openModal(key, presetFeeCategory) {
-    const modal = modals[key];
-    if (!modal) return;
-    closeMobileDrawer();
-    modal.hidden = false;
+  function lockScroll() {
+    document.documentElement.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
     if (window.ICETIS && window.ICETIS.lenis) window.ICETIS.lenis.stop();
-
-    if (key === 'register' && presetFeeCategory) {
-      const catSelect = $('regCategory');
-      if (catSelect) catSelect.value = presetFeeCategory;
-    }
-
-    const firstInput = modal.querySelector('input, select');
-    if (firstInput) firstInput.focus();
   }
 
-  function closeAllModals() {
-    Object.values(modals).forEach((modal) => {
-      if (modal) modal.hidden = true;
-    });
+  function unlockScroll() {
+    document.documentElement.style.overflow = '';
     document.body.style.overflow = '';
     if (window.ICETIS && window.ICETIS.lenis) window.ICETIS.lenis.start();
   }
 
+  function openModal(key, triggerEl) {
+    const modal = modals[key];
+    if (!modal) return;
+    lastModalTrigger = triggerEl || document.activeElement;
+    closeMobileDrawer();
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    lockScroll();
+
+    const focusTarget = modal.querySelector('input, select, .btn-qr-close, .modal-close-btn');
+    if (focusTarget) {
+      setTimeout(() => focusTarget.focus(), 60);
+    }
+  }
+
+  function closeAllModals() {
+    let anyClosed = false;
+    Object.values(modals).forEach((modal) => {
+      if (modal && modal.classList.contains('is-open')) {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        anyClosed = true;
+      }
+    });
+    if (anyClosed) {
+      unlockScroll();
+      if (lastModalTrigger && typeof lastModalTrigger.focus === 'function') {
+        lastModalTrigger.focus();
+      }
+      lastModalTrigger = null;
+    }
+  }
+
   document.querySelectorAll('[data-open-modal]').forEach((trigger) => {
-    trigger.addEventListener('click', () => {
+    trigger.addEventListener('click', (e) => {
+      e.preventDefault();
       const modalKey = trigger.getAttribute('data-open-modal');
-      const presetCat = trigger.getAttribute('data-fee-cat');
-      openModal(modalKey, presetCat);
+      openModal(modalKey, trigger);
     });
   });
 
@@ -228,17 +249,6 @@
     });
 
     return valid;
-  }
-
-  const registerForm = $('registerForm');
-  if (registerForm) {
-    registerForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (!validateForm(registerForm)) return;
-      closeAllModals();
-      showToast('Registration details validated locally. External registration integration is pending.');
-      registerForm.reset();
-    });
   }
 
   const cfpForm = $('cfpForm');

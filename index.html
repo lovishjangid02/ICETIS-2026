@@ -1321,66 +1321,37 @@
   </footer>
 
   <!-- =======================================================================
-       FRONTEND-ONLY INTERACTIVE MODALS (NO BACKEND / NO PAYMENT / NO QR)
+       INTERACTIVE MODALS (REGISTRATION QR & CALL FOR PAPER)
        ======================================================================= -->
-  <!-- Registration Modal -->
+  <!-- Reusable Registration QR Code Modal -->
   <div class="modal-overlay" id="registerModal" role="dialog" aria-modal="true" aria-labelledby="registerModalTitle"
-    hidden>
-    <div class="modal-card">
+    aria-hidden="true">
+    <div class="modal-card qr-modal-card">
       <button type="button" class="modal-close-btn" data-close-modal
         aria-label="Close registration modal">&times;</button>
-      <div class="modal-header">
+      <div class="modal-header qr-modal-header">
         <span class="section-badge">ICETIS 2026 Registration</span>
-        <h3 id="registerModalTitle">Conference Registration Preview</h3>
-        <p>18–19 December 2026 &bull; Arya College of Engineering, Jaipur</p>
+        <h3 id="registerModalTitle">Complete Your Registration</h3>
+        <p>Scan the QR code below to proceed with registration.</p>
       </div>
 
-      <form id="registerForm" novalidate>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="regName">Full Name *</label>
-            <input type="text" id="regName" class="form-control" placeholder="Dr. / Prof. / Mr. / Ms." required>
-            <span class="form-error" aria-live="polite"></span>
-          </div>
-          <div class="form-group">
-            <label for="regEmail">Email Address *</label>
-            <input type="email" id="regEmail" class="form-control" placeholder="researcher@institution.edu" required>
-            <span class="form-error" aria-live="polite"></span>
-          </div>
+      <div class="qr-modal-body">
+        <div class="qr-frame">
+          <img src="assets/images/icetis-registration-qr.jpg"
+            alt="ICETIS 2026 Registration QR Code" class="qr-code-img">
         </div>
 
-        <div class="form-row">
-          <div class="form-group">
-            <label for="regCategory">Registration Category *</label>
-            <select id="regCategory" class="form-control" required>
-              <option value="Academia / Industry Authors (₹2,000)">Academia / Industry Authors — ₹2,000</option>
-              <option value="Student Authors (UG / PG / Research)">Student Authors (UG / PG / Research) — ₹1,000 (1
-                author) / ₹2,000 (2 authors)</option>
-              <option value="Attendees / Co-Authors (₹500)">Attendees / Co-Authors — ₹500</option>
-              <option value="International Participants (US$30)">International Participants — US$30</option>
-            </select>
-            <span class="form-error" aria-live="polite"></span>
-          </div>
-          <div class="form-group">
-            <label for="regAffiliation">Affiliation / Institution *</label>
-            <input type="text" id="regAffiliation" class="form-control" placeholder="University / Organization"
-              required>
-            <span class="form-error" aria-live="polite"></span>
-          </div>
-        </div>
+        <p class="qr-instruction">
+          Open your mobile camera or QR scanner and scan the code.
+        </p>
 
-        <div class="frontend-notice">
-          <strong>Frontend Validation Only:</strong> Actual registration link and payment integration are pending.
-          Submitting validates your inputs locally on this page.
-        </div>
-
-        <button type="submit" class="btn-primary modal-submit-btn">Validate Registration Details</button>
-      </form>
+        <button type="button" class="btn-primary btn-qr-close" data-close-modal>Close</button>
+      </div>
     </div>
   </div>
 
   <!-- Call for Paper Modal -->
-  <div class="modal-overlay" id="cfpModal" role="dialog" aria-modal="true" aria-labelledby="cfpModalTitle" hidden>
+  <div class="modal-overlay" id="cfpModal" role="dialog" aria-modal="true" aria-labelledby="cfpModalTitle" aria-hidden="true">
     <div class="modal-card">
       <button type="button" class="modal-close-btn" data-close-modal
         aria-label="Close Call for Paper modal">&times;</button>
