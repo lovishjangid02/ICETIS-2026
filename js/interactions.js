@@ -261,4 +261,49 @@
       cfpForm.reset();
     });
   }
+  // -------------------------------------------------------------------------
+  // 6. HERO "ICETIS 2026" BADGE DIRECT PDF DOWNLOAD
+  // -------------------------------------------------------------------------
+  const brochureBadge = $('icetisBrochureBadge');
+  if (brochureBadge) {
+    brochureBadge.addEventListener('click', async (e) => {
+      const pdfUrl = brochureBadge.getAttribute('href');
+      const fileName = brochureBadge.getAttribute('download') || 'ICETIS-2026-Brochure.pdf';
+      if (!pdfUrl) return;
+
+      // Use Blob download on HTTP(S) so browsers always save the PDF instead of opening a tab
+      if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        e.preventDefault();
+        try {
+          const response = await fetch(pdfUrl);
+          if (!response.ok) throw new Error('PDF fetch failed');
+          const buffer = await response.arrayBuffer();
+          const blob = new Blob([buffer], { type: 'application/octet-stream' });
+          const blobUrl = URL.createObjectURL(blob);
+
+          const tempLink = document.createElement('a');
+          tempLink.href = blobUrl;
+          tempLink.download = fileName;
+          tempLink.style.display = 'none';
+          document.body.appendChild(tempLink);
+          tempLink.click();
+          tempLink.remove();
+
+          setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
+          showToast(`Downloading ${fileName}...`);
+        } catch (_err) {
+          // Fallback to native <a download> attribute if fetch fails
+          const fallbackLink = document.createElement('a');
+          fallbackLink.href = pdfUrl;
+          fallbackLink.download = fileName;
+          fallbackLink.style.display = 'none';
+          document.body.appendChild(fallbackLink);
+          fallbackLink.click();
+          fallbackLink.remove();
+        }
+      } else {
+        showToast(`Downloading ${fileName}...`);
+      }
+    });
+  }
 })();

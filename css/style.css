@@ -521,6 +521,7 @@ ul {
   background: var(--orange-primary);
   color: var(--text-button);
   box-shadow: 0 6px 16px -4px rgba(198, 93, 50, 0.45);
+  cursor: pointer;
 }
 
 .hero-date-pill {
@@ -573,8 +574,8 @@ ul {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 20px;
-  padding: 16px 28px;
+  gap: 28px;
+  padding: 16px 34px;
   border-radius: var(--radius-lg);
   background: rgba(255, 252, 246, 0.92);
   border: 1px solid var(--border-color);
