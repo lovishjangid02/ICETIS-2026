@@ -204,7 +204,7 @@
   });
 
   // -------------------------------------------------------------------------
-  // 5. TOAST NOTIFICATIONS & FRONTEND FORM VALIDATION
+  // 5. TOAST NOTIFICATIONS
   // -------------------------------------------------------------------------
   const toastContainer = $('toastContainer');
 
@@ -221,45 +221,6 @@
       toast.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
       setTimeout(() => toast.remove(), 300);
     }, 4500);
-  }
-
-  function validateForm(form) {
-    let valid = true;
-    const controls = form.querySelectorAll('input, select');
-
-    controls.forEach((field) => {
-      const group = field.closest('.form-group');
-      const errEl = group ? group.querySelector('.form-error') : null;
-      let msg = '';
-
-      if (field.type === 'checkbox') {
-        if (field.required && !field.checked) {
-          msg = 'Please confirm the author guidelines checklist.';
-        }
-      } else if (field.required && !field.value.trim()) {
-        msg = 'This field is required.';
-      } else if (field.type === 'email' && field.value.trim()) {
-        const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value.trim());
-        if (!emailOk) msg = 'Please enter a valid email address.';
-      }
-
-      field.classList.toggle('is-invalid', Boolean(msg));
-      if (errEl) errEl.textContent = msg;
-      if (msg) valid = false;
-    });
-
-    return valid;
-  }
-
-  const cfpForm = $('cfpForm');
-  if (cfpForm) {
-    cfpForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (!validateForm(cfpForm)) return;
-      closeAllModals();
-      showToast('Call for Paper checklist validated locally. Official submission portal link is pending.');
-      cfpForm.reset();
-    });
   }
   // -------------------------------------------------------------------------
   // 6. HERO "ICETIS 2026" BADGE DIRECT PDF DOWNLOAD

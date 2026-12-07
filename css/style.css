@@ -921,7 +921,7 @@ ul {
 
 .campus-quick-facts {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 12px;
   padding-top: 18px;
   border-top: 1px solid var(--border-color);
@@ -2109,6 +2109,74 @@ ul {
 .btn-qr-close {
   min-width: 150px;
   padding: 11px 28px;
+}
+
+/* Call for Paper Email Modal */
+.cfp-modal-card {
+  max-width: 460px;
+  text-align: center;
+  border-top: 4px solid var(--orange-primary);
+}
+
+.cfp-modal-header {
+  padding-right: 0;
+  margin-bottom: 20px;
+}
+
+.cfp-modal-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.cfp-email-box {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-main);
+  border: 1.5px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.cfp-email-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: var(--orange-tint);
+  border: 1px solid rgba(198, 93, 50, 0.25);
+  color: var(--orange-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cfp-email-link {
+  font-family: var(--font-heading);
+  font-size: clamp(1.125rem, 2.2vw, 1.375rem);
+  font-weight: 700;
+  color: var(--orange-primary);
+  word-break: break-word;
+  text-decoration: underline;
+  text-decoration-color: rgba(198, 93, 50, 0.38);
+  text-underline-offset: 4px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.cfp-email-link:hover {
+  color: var(--orange-hover);
+  text-decoration-color: var(--orange-hover);
+}
+
+.cfp-instruction {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-heading);
+  line-height: 1.55;
 }
 
 .modal-close-btn {
