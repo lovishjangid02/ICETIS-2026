@@ -223,21 +223,21 @@
     }, 4500);
   }
   // -------------------------------------------------------------------------
-  // 6. HERO "ICETIS 2026" BADGE DIRECT PDF DOWNLOAD
+  // 6. HERO DIRECT FILE DOWNLOADS (BROCHURE PDF & PAPER TEMPLATE DOC)
   // -------------------------------------------------------------------------
-  const brochureBadge = $('icetisBrochureBadge');
-  if (brochureBadge) {
-    brochureBadge.addEventListener('click', async (e) => {
-      const pdfUrl = brochureBadge.getAttribute('href');
-      const fileName = brochureBadge.getAttribute('download') || 'ICETIS-2026-Brochure.pdf';
-      if (!pdfUrl) return;
+  function setupDirectDownload(linkEl, defaultFilename) {
+    if (!linkEl) return;
+    linkEl.addEventListener('click', async (e) => {
+      const fileUrl = linkEl.getAttribute('href');
+      const fileName = linkEl.getAttribute('download') || defaultFilename;
+      if (!fileUrl) return;
 
-      // Use Blob download on HTTP(S) so browsers always save the PDF instead of opening a tab
+      // Use Blob download on HTTP(S) so browsers save the file directly instead of opening a preview tab
       if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
         e.preventDefault();
         try {
-          const response = await fetch(pdfUrl);
-          if (!response.ok) throw new Error('PDF fetch failed');
+          const response = await fetch(fileUrl);
+          if (!response.ok) throw new Error('File fetch failed');
           const buffer = await response.arrayBuffer();
           const blob = new Blob([buffer], { type: 'application/octet-stream' });
           const blobUrl = URL.createObjectURL(blob);
@@ -253,9 +253,8 @@
           setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
           showToast(`Downloading ${fileName}...`);
         } catch (_err) {
-          // Fallback to native <a download> attribute if fetch fails
           const fallbackLink = document.createElement('a');
-          fallbackLink.href = pdfUrl;
+          fallbackLink.href = fileUrl;
           fallbackLink.download = fileName;
           fallbackLink.style.display = 'none';
           document.body.appendChild(fallbackLink);
@@ -267,4 +266,6 @@
       }
     });
   }
+
+  setupDirectDownload($('icetisTemplateBadge'), 'ICETIS-2026-Paper-Template.doc');
 })();

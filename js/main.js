@@ -73,9 +73,9 @@
   requestAnimationFrame(tick);
 
   // -------------------------------------------------------------------------
-  // 3. LIVE COUNTDOWN TIMER TO 22 DECEMBER 2026 (09:00:00 IST)
+  // 3. LIVE COUNTDOWN TIMER TO START OF 23 DECEMBER 2026 (IST / Asia/Kolkata)
   // -------------------------------------------------------------------------
-  const conferenceStart = new Date('2026-12-22T09:00:00+05:30').getTime();
+  const conferenceStart = new Date('2026-12-23T00:00:00+05:30').getTime();
 
   function updateCountdown() {
     const daysEl = $('days');

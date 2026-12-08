@@ -2,7 +2,7 @@
 
 **International Conference on Emerging Technologies and Innovative Solutions (ICETIS 2026)**  
 **Organised by:** Arya College of Engineering, Jaipur  
-**Dates:** 22–23 December 2026  
+**Dates:** 23–24 December 2026  
 **Venue:** Arya College of Engineering (Main Campus), SP-40, RIICO Industrial Area, Delhi Road, Kukas, Jaipur - 302028
 
 ---
