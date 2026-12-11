@@ -563,7 +563,7 @@ ul {
 
 .hero-title {
   font-size: clamp(1.68rem, 3.85vw, 4.15rem);
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.09;
   letter-spacing: -0.025em;
   color: var(--text-heading);
